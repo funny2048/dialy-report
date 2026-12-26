@@ -7,7 +7,7 @@
 - 06:00 认知学习，约 1500–2000 个汉字。
 - 07:10 AI 技术学习，约 2000–2500 个汉字，附三道检验题和折叠答案。
 - 08:40 检查两项归档，结果写入 .runtime/reports。
-- 时区按本机日历安排，当前应为 Asia/Shanghai。机器需开机并登录用户会话。休眠可能导致延迟，关机期间不会补齐所有日期。
+- 时区按本机日历安排，当前为 Asia/Shanghai。机器需开机并登录用户会话。为解决本机“文稿”目录的后台访问限制，定时任务通过终端启动脚本。已实测终端启动后的巡检和 Antigravity 调用成功。终端可能出现已完成的窗口。休眠可能导致延迟，关机期间不会补齐所有日期。
 
 ## 文件
 
@@ -23,7 +23,7 @@ system/config.json 设置模型和超时。当前选择本机 agy models 列出�
     python3 system/run.py llm
     python3 system/run.py audit
 
-每天已有文章时不会覆盖。中断后可重用 .runtime/candidates 中保存的候选稿，失败稿和意见在 .runtime/rejected。失败信息在 .runtime/run.log，定时任务输出在 .runtime 下。手动测试可用 --date YYYY-MM-DD 指定日期，默认会本地提交。使用 --no-commit 可跳过提交，此时再次运行新任务前须先将学习记录提交。
+每天已有文章时不会覆盖。中断后可重用 .runtime/candidates 中保存的候选稿，失败稿和意见在 .runtime/rejected。失败信息在 .runtime/run.log。定时任务完整输出保存在 ~/Library/Application Support/DailyKnowledge 下的 cognition.log、llm.log 和 audit.log。launchd 的退出码只反映启动结果，任务结果以这些日志中的退出码为准。手动测试可用 --date YYYY-MM-DD 指定日期，默认会本地提交。使用 --no-commit 可跳过提交，此时再次运行新任务前须先将学习记录提交。
 
 安装或刷新定时任务
 
