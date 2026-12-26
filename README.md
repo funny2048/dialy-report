@@ -15,7 +15,7 @@
 
 认知学习与 AI 技术学习各有每日文章、learning-log.md 和 knowledge-map.md。文章保留来源和支持论点。日志记录已生成、待检验的内容。你可以手动补充学习反馈，修改后先提交 Git，供下次选题读取。系统不会自行判定已掌握。
 
-system/config.json 设置模型和超时。当前选择本机 agy models 列出的 gemini-4-neon-high。账号额度、联网工具权限和服务可用性以 Antigravity 实际运行结果为准。system/prompts 中可修改写作和审稿要求。system/sources.json 保存系统学习的资料组。程序实际下载网页摘录，写作与审稿仅使用这些资料。技术任务每六篇后安排综合复习；部分学习日从 OpenAI 官方新闻源选取近 30 天的技术内容，无法读取时回退到系统学习。资料组可以自行扩充。
+system/config.json 设置模型和超时。当前选择本机 agy models 列出的 gemini-4-neon-high。账号额度、联网工具权限和服务可用性以 Antigravity 实际运行结果为准。system/prompts 中可修改写作和审稿要求。system/sources.json 保存认知资料组，system/learning-path.json 保存技术学习路线。程序实际下载网页摘录，写作与审稿仅使用这些资料。技术任务按前置知识和显式反馈选题，安排综合复习和间隔复习。部分学习日从 OpenAI 官方新闻源或 arXiv 计算语言学论文源选取近 30 天的技术内容，无法读取时回退到系统学习。反馈填写与维护方法见[学习反馈与提示词维护](docs/学习反馈与提示词维护.md)。
 
 ## 操作
 

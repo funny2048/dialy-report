@@ -1,0 +1,700 @@
+[
+  {
+    "id": "token",
+    "topic": "Token 与分词",
+    "stage": "大模型底层",
+    "prerequisites": [],
+    "urls": [
+      "https://huggingface.co/docs/transformers/en/tokenizer_summary",
+      "https://huggingface.co/learn/llm-course/chapter6/5"
+    ],
+    "required": [
+      [
+        "分词",
+        "tokenizer",
+        "tokenization"
+      ],
+      [
+        "子词",
+        "BPE",
+        "WordPiece"
+      ]
+    ]
+  },
+  {
+    "id": "embedding",
+    "topic": "词元嵌入",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "token"
+    ],
+    "urls": [
+      "https://developers.google.com/machine-learning/crash-course/embeddings",
+      "https://docs.pytorch.org/docs/2.9/generated/torch.nn.Embedding.html"
+    ],
+    "required": [
+      [
+        "嵌入",
+        "embedding"
+      ],
+      [
+        "向量",
+        "vector"
+      ]
+    ]
+  },
+  {
+    "id": "attention",
+    "topic": "缩放点积注意力",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "embedding"
+    ],
+    "urls": [
+      "https://arxiv.org/html/1706.03762",
+      "https://www.tensorflow.org/text/tutorials/transformer"
+    ],
+    "aliases": [
+      "缩放点积注意力"
+    ],
+    "required": [
+      [
+        "Query",
+        "查询"
+      ],
+      [
+        "Softmax",
+        "归一化"
+      ]
+    ]
+  },
+  {
+    "id": "position",
+    "topic": "位置编码与顺序",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "attention"
+    ],
+    "urls": [
+      "https://arxiv.org/html/1706.03762",
+      "https://www.tensorflow.org/text/tutorials/transformer"
+    ],
+    "required": [
+      [
+        "位置",
+        "position"
+      ],
+      [
+        "顺序",
+        "旋转",
+        "RoPE",
+        "正弦"
+      ]
+    ]
+  },
+  {
+    "id": "rope",
+    "topic": "旋转位置编码 RoPE",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "position"
+    ],
+    "urls": [
+      "https://huggingface.co/docs/transformers/en/internal/rope_utils",
+      "https://arxiv.org/html/1706.03762"
+    ],
+    "required": [
+      [
+        "RoPE",
+        "旋转"
+      ],
+      [
+        "位置",
+        "position"
+      ]
+    ]
+  },
+  {
+    "id": "transformer",
+    "topic": "Transformer 编解码结构",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "attention",
+      "position"
+    ],
+    "urls": [
+      "https://arxiv.org/html/1706.03762",
+      "https://www.tensorflow.org/text/tutorials/transformer"
+    ],
+    "required": [
+      [
+        "注意力",
+        "attention"
+      ],
+      [
+        "编码器",
+        "解码器",
+        "残差"
+      ]
+    ]
+  },
+  {
+    "id": "training",
+    "topic": "语言模型训练与微调",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "transformer"
+    ],
+    "urls": [
+      "https://huggingface.co/docs/transformers/en/training",
+      "https://huggingface.co/docs/transformers/en/llm_tutorial"
+    ],
+    "required": [
+      [
+        "训练",
+        "微调"
+      ],
+      [
+        "损失",
+        "梯度",
+        "优化"
+      ]
+    ]
+  },
+  {
+    "id": "dpo",
+    "topic": "偏好对齐与 DPO",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "training"
+    ],
+    "urls": [
+      "https://arxiv.org/html/2305.18290",
+      "https://huggingface.co/docs/trl/dpo_trainer"
+    ],
+    "required": [
+      [
+        "DPO",
+        "直接偏好"
+      ],
+      [
+        "偏好",
+        "preference"
+      ]
+    ]
+  },
+  {
+    "id": "sampling",
+    "topic": "生成采样策略",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "transformer"
+    ],
+    "urls": [
+      "https://huggingface.co/docs/transformers/en/generation_strategies",
+      "https://huggingface.co/docs/transformers/en/llm_tutorial"
+    ],
+    "required": [
+      [
+        "采样",
+        "sampling"
+      ],
+      [
+        "温度",
+        "top-k",
+        "top-p"
+      ]
+    ]
+  },
+  {
+    "id": "moe",
+    "topic": "混合专家模型 MoE",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "transformer"
+    ],
+    "urls": [
+      "https://huggingface.co/blog/mixtral",
+      "https://huggingface.co/docs/transformers/en/llm_tutorial"
+    ],
+    "required": [
+      [
+        "专家",
+        "MoE"
+      ],
+      [
+        "路由",
+        "router",
+        "门控"
+      ]
+    ]
+  },
+  {
+    "id": "quant",
+    "topic": "模型量化与精度取舍",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "transformer"
+    ],
+    "urls": [
+      "https://huggingface.co/docs/transformers/en/quantization/overview",
+      "https://huggingface.co/docs/transformers/en/llm_tutorial"
+    ],
+    "required": [
+      [
+        "量化",
+        "quantization"
+      ],
+      [
+        "精度",
+        "误差",
+        "位宽",
+        "bit"
+      ]
+    ]
+  },
+  {
+    "id": "kv",
+    "topic": "Prefill 与 KV 缓存",
+    "stage": "大模型底层",
+    "prerequisites": [
+      "sampling",
+      "attention"
+    ],
+    "urls": [
+      "https://huggingface.co/docs/transformers/en/kv_cache",
+      "https://huggingface.co/docs/transformers/en/generation_strategies"
+    ],
+    "required": [
+      [
+        "缓存",
+        "cache"
+      ],
+      [
+        "预填充",
+        "prefill",
+        "decode",
+        "解码"
+      ]
+    ]
+  },
+  {
+    "id": "structured",
+    "topic": "结构化输出与约束",
+    "stage": "LLM 工程",
+    "prerequisites": [
+      "sampling"
+    ],
+    "urls": [
+      "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "https://developers.openai.com/api/docs/guides/function-calling"
+    ],
+    "required": [
+      [
+        "结构化",
+        "structured"
+      ],
+      [
+        "schema",
+        "约束",
+        "校验"
+      ]
+    ]
+  },
+  {
+    "id": "tools",
+    "topic": "函数调用与工具执行",
+    "stage": "LLM 工程",
+    "prerequisites": [
+      "structured"
+    ],
+    "urls": [
+      "https://developers.openai.com/api/docs/guides/function-calling",
+      "https://www.anthropic.com/research/building-effective-agents"
+    ],
+    "required": [
+      [
+        "工具",
+        "function calling"
+      ],
+      [
+        "执行",
+        "参数"
+      ]
+    ]
+  },
+  {
+    "id": "stream",
+    "topic": "流式输出与背压",
+    "stage": "LLM 工程",
+    "prerequisites": [
+      "tools"
+    ],
+    "urls": [
+      "https://openai.github.io/openai-agents-python/streaming/",
+      "https://docs.python.org/3/library/asyncio-task.html"
+    ],
+    "required": [
+      [
+        "流式",
+        "stream"
+      ],
+      [
+        "异步",
+        "取消",
+        "背压",
+        "延迟"
+      ]
+    ]
+  },
+  {
+    "id": "rag",
+    "topic": "检索增强生成",
+    "stage": "LLM 工程",
+    "prerequisites": [
+      "embedding",
+      "sampling"
+    ],
+    "urls": [
+      "https://arxiv.org/html/2005.11401",
+      "https://huggingface.co/docs/transformers/en/model_doc/rag"
+    ],
+    "required": [
+      [
+        "检索",
+        "retrieval"
+      ],
+      [
+        "生成",
+        "generation"
+      ]
+    ]
+  },
+  {
+    "id": "context",
+    "topic": "上下文管理",
+    "stage": "LLM 工程",
+    "prerequisites": [
+      "kv",
+      "tools"
+    ],
+    "urls": [
+      "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "https://huggingface.co/docs/transformers/en/kv_cache"
+    ],
+    "required": [
+      [
+        "上下文",
+        "context"
+      ],
+      [
+        "窗口",
+        "压缩",
+        "截断"
+      ]
+    ]
+  },
+  {
+    "id": "promptcache",
+    "topic": "提示缓存与调用成本",
+    "stage": "LLM 工程",
+    "prerequisites": [
+      "context"
+    ],
+    "urls": [
+      "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "https://huggingface.co/docs/transformers/en/kv_cache"
+    ],
+    "required": [
+      [
+        "缓存",
+        "cache"
+      ],
+      [
+        "成本",
+        "延迟",
+        "前缀"
+      ]
+    ]
+  },
+  {
+    "id": "loop",
+    "topic": "Agent 执行循环",
+    "stage": "Agent",
+    "prerequisites": [
+      "tools"
+    ],
+    "urls": [
+      "https://www.anthropic.com/research/building-effective-agents",
+      "https://openai.github.io/openai-agents-python/running_agents/"
+    ],
+    "required": [
+      [
+        "循环",
+        "loop"
+      ],
+      [
+        "工具",
+        "反馈"
+      ]
+    ]
+  },
+  {
+    "id": "memory",
+    "topic": "Agent 会话与记忆",
+    "stage": "Agent",
+    "prerequisites": [
+      "loop",
+      "context"
+    ],
+    "urls": [
+      "https://openai.github.io/openai-agents-python/sessions/",
+      "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    ],
+    "required": [
+      [
+        "记忆",
+        "会话",
+        "session"
+      ],
+      [
+        "持久化",
+        "上下文",
+        "存储"
+      ]
+    ]
+  },
+  {
+    "id": "planning",
+    "topic": "Agent 规划与工作流",
+    "stage": "Agent",
+    "prerequisites": [
+      "loop"
+    ],
+    "urls": [
+      "https://www.anthropic.com/research/building-effective-agents",
+      "https://openai.github.io/openai-agents-python/running_agents/"
+    ],
+    "required": [
+      [
+        "规划",
+        "工作流",
+        "planning"
+      ],
+      [
+        "任务",
+        "步骤"
+      ]
+    ]
+  },
+  {
+    "id": "multi",
+    "topic": "多 Agent 协作与交接",
+    "stage": "Agent",
+    "prerequisites": [
+      "planning"
+    ],
+    "urls": [
+      "https://openai.github.io/openai-agents-python/handoffs/",
+      "https://www.anthropic.com/research/building-effective-agents"
+    ],
+    "required": [
+      [
+        "Agent",
+        "代理"
+      ],
+      [
+        "交接",
+        "协作",
+        "handoff"
+      ]
+    ]
+  },
+  {
+    "id": "harness",
+    "topic": "Harness 执行与状态",
+    "stage": "Harness",
+    "prerequisites": [
+      "loop",
+      "memory"
+    ],
+    "urls": [
+      "https://openai.github.io/openai-agents-python/running_agents/",
+      "https://openai.github.io/openai-agents-python/sessions/"
+    ],
+    "required": [
+      [
+        "harness",
+        "执行环境"
+      ],
+      [
+        "状态",
+        "验证",
+        "恢复"
+      ]
+    ]
+  },
+  {
+    "id": "permissions",
+    "topic": "工具权限与验证",
+    "stage": "Harness",
+    "prerequisites": [
+      "harness"
+    ],
+    "urls": [
+      "https://openai.github.io/openai-agents-python/guardrails/",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    "required": [
+      [
+        "权限",
+        "permission"
+      ],
+      [
+        "验证",
+        "隔离",
+        "风险"
+      ]
+    ]
+  },
+  {
+    "id": "trace",
+    "topic": "运行轨迹与评测",
+    "stage": "Harness",
+    "prerequisites": [
+      "harness"
+    ],
+    "urls": [
+      "https://openai.github.io/openai-agents-python/tracing/",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    "required": [
+      [
+        "轨迹",
+        "追踪",
+        "tracing"
+      ],
+      [
+        "评测",
+        "评估",
+        "评估指标"
+      ]
+    ]
+  },
+  {
+    "id": "recovery",
+    "topic": "任务恢复与幂等",
+    "stage": "生产级系统",
+    "prerequisites": [
+      "harness"
+    ],
+    "urls": [
+      "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+      "https://openai.github.io/openai-agents-python/sessions/"
+    ],
+    "required": [
+      [
+        "恢复",
+        "重试"
+      ],
+      [
+        "幂等",
+        "检查点"
+      ]
+    ]
+  },
+  {
+    "id": "load",
+    "topic": "并发与过载控制",
+    "stage": "生产级系统",
+    "prerequisites": [
+      "trace"
+    ],
+    "urls": [
+      "https://sre.google/sre-book/handling-overload/",
+      "https://docs.python.org/3/library/asyncio-task.html"
+    ],
+    "required": [
+      [
+        "并发",
+        "过载"
+      ],
+      [
+        "限流",
+        "排队",
+        "重试"
+      ]
+    ]
+  },
+  {
+    "id": "observability",
+    "topic": "生产可观测性",
+    "stage": "生产级系统",
+    "prerequisites": [
+      "trace"
+    ],
+    "urls": [
+      "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "https://openai.github.io/openai-agents-python/tracing/"
+    ],
+    "required": [
+      [
+        "可观测",
+        "监控"
+      ],
+      [
+        "指标",
+        "日志",
+        "追踪"
+      ]
+    ]
+  },
+  {
+    "id": "governance",
+    "topic": "生产 AI 风险治理",
+    "stage": "生产级系统",
+    "prerequisites": [
+      "permissions",
+      "trace"
+    ],
+    "urls": [
+      "https://www.nist.gov/itl/ai-risk-management-framework",
+      "https://openai.github.io/openai-agents-python/guardrails/"
+    ],
+    "required": [
+      [
+        "风险",
+        "治理"
+      ],
+      [
+        "评估",
+        "权限",
+        "监控"
+      ]
+    ]
+  },
+  {
+    "id": "tenant",
+    "topic": "多租户隔离与权限",
+    "stage": "生产级系统",
+    "prerequisites": [
+      "governance"
+    ],
+    "urls": [
+      "https://kubernetes.io/docs/concepts/security/multi-tenancy/",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    "required": [
+      [
+        "多租户",
+        "租户",
+        "tenant"
+      ],
+      [
+        "隔离",
+        "权限",
+        "安全"
+      ]
+    ]
+  }
+]
