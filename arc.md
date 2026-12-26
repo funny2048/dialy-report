@@ -201,23 +201,17 @@ Google Antigravity Docs+2
 
 我建议你的工具分工如下：
 
-[Google Antigravity 使い方完全ガイド：インストールからGravity Modeまで【2026年版】 | ぽんずテックブログ](https://images.openai.com/static-rsc-4/EARmnfLcOdzii5KllIBAb2rDaLsyz00-6YNASrOy6xoJs55a9W_f3UP8L2vLvpgqCUjDb9e8bYvKzwFCjvIwk_dvNJA17U8iJONhcj1z2AIoK7Nu9ipr8Yih8ZgB5ICauRJd2o2lJnOVVnlSbnOgO1WBUhKzr-VRbzr1YA9eSAI?purpose=inline)
-
 **Antigravity**
 
 主要写作 Agent
 
 复杂资料整合、深度文章、公众号内容生产。
 
-[OpenAI has launched the Codex desktop app for Windows, expanding its AI coding assistant to one of the most widely used developer environments. The tool is now available across ChatGPT Free, Go… | AIM](https://images.openai.com/static-rsc-4/6K7G3stYMemPEvzl8vcsBI3BZ7LgRVKWLDLBSJodjN_hvbE92V5EqZUcqDLqI3kwt3_mmgXVkGOzOaA7pS6_JbRmyfsBo0nKnHfFZUvYvc_cMlYueCtVDj4ksax30LSpFX_N8lkc95dfq4bCeaMGQbAusbtnxVYHmFH8V80WfwI?purpose=inline)
-
 **Codex**
 
 工程执行 Agent
 
 自动化脚本、工作流开发、数据处理、质量检查工具。
-
-[私有化部署 | WorkBuddy 企业版 VPC 本地化·金融级安全 - 广州纷洋（腾讯授权代理）](https://images.openai.com/static-rsc-4/MlPg-C_OBslHbxo1cWlpQiaX0AN_xVNay97y9cyv-a5E8mNtd72LNgoN3-6NA7bBAkBra6t_U6-jGDXUN_j9RIWndlubLVlY1d6ttSc-8zkoJ93U21sh8L-e1Ph5PXVwXBf-pfdRKwNZbFJb9tPoMtjo5TV1j9l1D8sxA7dyy5I?purpose=inline)
 
 **WorkBuddy**
 
@@ -238,8 +232,6 @@ Antigravity 负责高质量内容生产和人工深度介入。
 另外，Antigravity 官方确实提供 CLI、后台 Agent 和定时任务相关能力，可以作为后续自动化选项。
 
 Google Antigravity Docs+1
-
-
 
 # **四、两个每日任务应该如何设计？**
 
@@ -417,15 +409,11 @@ Gemini 高质量写作模型
 
 你目前两台 Mac 的条件很适合采用家庭自动化中枢模式。
 
-[Apple Mac mini Desktop M4 Chip 16GB RAM 256GB SSD | Abt](https://images.openai.com/static-rsc-4/CL6obuA_XjG0QJGSMV4wxCaJjm4gt1--pJxP6-3O5F7CWAc26K1oLNifKxCwopBIctJ3AfiIpQwb2vfEYinMC9NU7a_KGHuvkdURoHkeznyhajaRS95ffUms0No1G0M4NMTlRMTWvG7Bz4mG1Y-ZX0Hu1kc1743MdmCcAROCNUE?purpose=inline)
-
 **家里 Mac mini M4**
 
 常驻自动化服务器
 
 每日任务、脚本、模型 API、知识文件、定时执行、日志。
-
-[Apple MacBook Pro MNEJ3LL/A A2338 M2 Octa Core Tela Retina 13.3" / 8GB de RAM / 512GB SSD - Space Gray no Paraguai - Visão Vip Informática - Compras no Paraguai - Loja de Informática](https://images.openai.com/static-rsc-4/lGcDx0pqS9ewNaSkt5L3yd4VBS5jyPjlppx0W26vW7r9hkwFZ6iMwOqA2RVVuZxVh2wu0aaiZC8lIK0ZYpth0hy_HKS4k_8EHVJ7J1dyCSjGseAQfUxiKmJ3Zx6sIZ2CRKQGK0wNkj7EQso6NZeD3y0OjhjazU0rgCzkqlxihss?purpose=inline)
 
 **公司 MacBook Pro M2**
 

@@ -5,6 +5,19 @@
 <!-- 2026-12-26-缩放点积注意力.md -->
 - 大模型底层 / 缩放点积注意力，已生成，待检验。概念 缩放点积注意力（Scaled Dot-Product Attention）, 自注意力（Self-Attention）, 多头注意力（Multi-Head Attention）, 位置编码（Positional Encoding）, 因果掩码（Causal Masking）。前置 向量点积与矩阵乘法, Softmax 概率归一化函数, 基础序列建模概念（RNN 与 Encoder-Decoder）。
 
+## 下一阶段建议与质量核查（2026-12-26）
+
+- 当日已有同方向文章《2026-12-26-缩放点积注意力.md》，按现行规范复用而不覆盖。经原论文与 TensorFlow 官方教程核对，公式、方差论证、多头维度、Table 1 复杂度、BLEU 与训练耗时等事实一致；但缺少质量状态元数据、30–60 分钟动手实验、知识点沉淀与文末编辑审查记录，质量状态记为 review（不标记 ready），未发送。
+- 前置补缺：attention 的前置节点 token、embedding 尚未生成，下一学习日优先补齐 token，再依次 embedding、position，随后推进 rope / transformer。所有节点无显式反馈，保持待检验，不更新掌握程度。
+- 需复习内容：暂无到期间隔复习项（feedback.json 为空，首篇生成日期为当日）。
+
+### 复核记录（2026-12-26 22:12，现行提示词）
+
+- 按现行提示词复核并复用当日同方向文章《2026-12-26-缩放点积注意力.md》，未覆盖旧文。核对《Attention Is All You Need》与 TensorFlow 官方教程：缩放公式、方差论证、h=8 与 d_k=d_v=64、Table 1 四类层复杂度、因果掩码、正余弦位置编码波长与相对位置假设等核心事实一致；正文二至五节约 2028 汉字，符合篇幅要求。
+- 未通过项：文件元数据缺 node_id、review_kind、feedback_date、status、quality_score、sources_count；缺 3 至 5 个知识点沉淀与后续研究方向；缺文末编辑审查记录；英法 41.8 BLEU 与英德 28.4 BLEU 后“超越既有最佳集成模型超 2 分”的表述在原文仅对应英德，归属不严谨（英法 41.8 见摘要与 Table 2，6.1 正文另记 41.0）。
+- 结论：质量状态维持 review，不作为可直接发布公众号版本；learning-log.md 已有同文件标记，无需重复追加，文章、日志与地图记录一致。无显式反馈，保持全部节点待检验；工作区存在未提交修改，未执行 Git 提交与推送。
+- 流程修订（2026-12-26 22:18）：主理人明确飞书为通勤手机初筛通道，review 文章亦应投递全文供初筛，仅关键事实错误停发；已按此补发当日文章并在 delivery-log.md 记录成功。公众号发布与 Git 同步由主理人确认后在自己电脑完成。
+
 <!-- learning-path:start -->
 ## 学习路线与反馈
 
