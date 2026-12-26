@@ -16,13 +16,18 @@
 - 已生成并归档《2026-12-26-大模型发展历程与范式演进.md》（入门与全景 / A / intro-history），质量状态 ready（自查 95 分），无前置节点；正文串起 n-gram → Word2Vec/LSTM → Transformer → BERT → 缩放与 GPT-3 → InstructGPT → ReAct/Agent 的五次工程换挡，并初步区分模型能力、Agent 行动组织与 Harness 执行保障三层。
 - 需复习内容：暂无到期间隔复习项（feedback.json 为空，所有节点保持待检验，不更新掌握程度）。下一阶段建议：按路线推进 `intro-concepts`（核心概念与能力边界）。
 
+### 新增文章记录（2026-12-27，入门核心概念）
+
+- 已生成并归档《2026-12-27-大模型核心概念与能力边界.md》（入门与全景 / A / intro-concepts），质量状态 ready（自查 96 分），前置为 intro-history。以「售后助手编造不存在的订单退款状态」切入，建立参数与权重、训练/推理、上下文窗口、幻觉、确定性限制五项概念，并以「权威事实源 → 模型 → 确定性校验闸门」说明模型能力、Agent 行动组织与 Harness 执行保障的分工；核对 GPT-3、Chinchilla、GPT-4 技术报告、幻觉综述与 Anthropic 工程实践共 5 篇原始来源。
+- 需复习内容：暂无到期间隔复习项（feedback.json 为空，所有节点保持待检验，不更新掌握程度）。下一阶段建议：按路线推进 `intro-usage`（大模型应用形态与工程全景）。
+
 <!-- learning-path:start -->
 ## 学习路线与反馈
 
 | 阶段 | 主题 | 前置节点 | 状态 |
 | --- | --- | --- | --- |
 | 入门与全景 | 大模型发展历程与范式演进（intro-history） | 无 | 已生成，待检验 |
-| 入门与全景 | 大模型核心概念与能力边界（intro-concepts） | intro-history | 未生成 |
+| 入门与全景 | 大模型核心概念与能力边界（intro-concepts） | intro-history | 已生成，待检验 |
 | 入门与全景 | 大模型应用形态与工程全景（intro-usage） | intro-concepts | 未生成 |
 | 大模型底层 | Token 与分词（token） | intro-usage | 未生成 |
 | 大模型底层 | 词元嵌入（embedding） | token | 未生成 |
