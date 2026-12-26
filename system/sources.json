@@ -1,0 +1,22 @@
+{
+  "cognition": [
+    ["机会成本与比较优势", ["https://openstax.org/books/principles-economics-3e/pages/2-key-concepts-and-summary", "https://openstax.org/books/principles-economics-3e/pages/33-1-absolute-and-comparative-advantage"]],
+    ["供需变化与价格", ["https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services", "https://openstax.org/books/principles-economics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services"]],
+    ["竞争与策略互动", ["https://openstax.org/books/principles-economics-3e/pages/10-2-oligopoly", "https://openstax.org/books/principles-economics-3e/pages/10-key-concepts-and-summary"]],
+    ["有限理性与判断", ["https://www.nobelprize.org/prizes/economic-sciences/2002/summary/", "https://www.nobelprize.org/prizes/economic-sciences/2002/kahneman/lecture/"]],
+    ["信息不对称", ["https://www.nobelprize.org/prizes/economic-sciences/2001/summary/", "https://www.nobelprize.org/prizes/economic-sciences/2001/akerlof/lecture/"]],
+    ["企业成本与规模", ["https://openstax.org/books/principles-economics-3e/pages/7-key-concepts-and-summary", "https://openstax.org/books/principles-economics-3e/pages/7-introduction-to-production-costs-and-industry-structure"]],
+    ["市场竞争的条件", ["https://openstax.org/books/principles-economics-3e/pages/8-1-perfect-competition-and-why-it-matters", "https://openstax.org/books/principles-economics-3e/pages/8-key-concepts-and-summary"]],
+    ["预算约束与选择", ["https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint", "https://openstax.org/books/principles-economics-3e/pages/6-key-concepts-and-summary"]]
+  ],
+  "llm": [
+    ["Transformer 注意力", ["https://arxiv.org/abs/1706.03762", "https://huggingface.co/docs/transformers/en/model_doc/bert"]],
+    ["KV 缓存", ["https://huggingface.co/docs/transformers/en/kv_cache", "https://huggingface.co/docs/transformers/en/generation_strategies"]],
+    ["工具调用", ["https://developers.openai.com/api/docs/guides/function-calling", "https://www.anthropic.com/research/building-effective-agents"]],
+    ["Agent 工作流", ["https://www.anthropic.com/research/building-effective-agents", "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"]],
+    ["上下文管理", ["https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", "https://huggingface.co/docs/transformers/en/kv_cache"]],
+    ["AI 风险管理", ["https://www.nist.gov/itl/ai-risk-management-framework", "https://www.anthropic.com/research/building-effective-agents"]],
+    ["异步任务执行", ["https://docs.python.org/3/library/asyncio.html", "https://docs.python.org/3/library/asyncio-task.html"]],
+    ["生成策略", ["https://huggingface.co/docs/transformers/en/generation_strategies", "https://huggingface.co/docs/transformers/en/kv_cache"]]
+  ]
+}
