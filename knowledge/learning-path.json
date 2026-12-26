@@ -1,9 +1,59 @@
 [
   {
+    "id": "intro-history",
+    "topic": "大模型发展历程与范式演进",
+    "stage": "入门与全景",
+    "prerequisites": [],
+    "urls": [
+      "https://huggingface.co/learn/llm-course/chapter1/1",
+      "https://arxiv.org/abs/1706.03762",
+      "https://arxiv.org/abs/1810.04805",
+      "https://arxiv.org/abs/2005.14165"
+    ],
+    "required": [
+      ["语言模型", "大模型", "LLM"],
+      ["Transformer", "预训练", "微调"]
+    ]
+  },
+  {
+    "id": "intro-concepts",
+    "topic": "大模型核心概念与能力边界",
+    "stage": "入门与全景",
+    "prerequisites": [
+      "intro-history"
+    ],
+    "urls": [
+      "https://huggingface.co/learn/llm-course/chapter1/1",
+      "https://arxiv.org/abs/2005.14165"
+    ],
+    "required": [
+      ["参数", "parameter", "参数量"],
+      ["幻觉", "hallucination", "能力边界"]
+    ]
+  },
+  {
+    "id": "intro-usage",
+    "topic": "大模型应用形态与工程全景",
+    "stage": "入门与全景",
+    "prerequisites": [
+      "intro-concepts"
+    ],
+    "urls": [
+      "https://developers.openai.com/api/docs/guides/text-generation",
+      "https://huggingface.co/learn/llm-course/chapter1/1"
+    ],
+    "required": [
+      ["提示词", "prompt", "指令"],
+      ["API", "接口", "调用"]
+    ]
+  },
+  {
     "id": "token",
     "topic": "Token 与分词",
     "stage": "大模型底层",
-    "prerequisites": [],
+    "prerequisites": [
+      "intro-usage"
+    ],
     "urls": [
       "https://huggingface.co/docs/transformers/en/tokenizer_summary",
       "https://huggingface.co/learn/llm-course/chapter6/5"
