@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Local daily research pipeline. No API keys or remote Git pushes."""
+import argparse
+import datetime as dt
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import urllib.request
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+SYSTEM = ROOT / "system"
+RUNTIME = ROOT / ".runtime"
+CFG = json.loads((SYSTEM / "config.json").read_text())
+BASES = {"cognition": ROOT / "认知学习", "llm": ROOT / "AI 技术学习"}
+
+
+def now():
+    return dt.datetime.now(ZoneInfo(CFG["timezone"]))
+
+
+def atomic(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(content, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def log(message):
+    RUNTIME.mkdir(exist_ok=True)
+    with (RUNTIME / "run.log").open("a", encoding="utf-8") as f:
+        f.write(f"{now().isoformat(timespec='seconds')} {message}\n")
+    print(message, flush=True)
+
+
+def call_agent(prompt):
+    cmd = [CFG["agy"], "--model", CFG["model"], "--mode", "plan",
+           "--print-timeout", CFG["timeout"], "--output-format", "json", "-p", prompt]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=2100)
+    if p.returncode:
+        raise RuntimeError(f"Antigravity 退出码 {p.returncode}: {p.stderr[-800:]}")
+    try:
+        envelope = json.loads(p.stdout)
+        if envelope.get("status") != "SUCCESS":
+            raise ValueError(f"状态 {envelope.get('status')}")
+        answer = envelope["response"].strip()
+        answer = re.sub(r"^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$", "", answer)
+        return json.loads(answer)
+    except (ValueError, KeyError, TypeError) as e:
+        raise RuntimeError(f"模型输出格式错误：{e}") from e
+
+
+def history(base):
+    parts = []
+    for name in ("learning-log.md", "knowledge-map.md"):
+        p = base / name
+        if p.exists():
+            parts.append(name + "\n" + p.read_text(encoding="utf-8")[-22000:])
+    articles = sorted((base / "每日文章").glob("*.md"), reverse=True)[:3]
+    for p in articles:
+        parts.append(p.name + "\n" + p.read_text(encoding="utf-8")[:2500])
+    return "\n\n".join(parts) or "无历史记录。从基础主题开始。"
+
+
+def check_candidate(c, kind):
+    for k in ("title", "topic", "stage", "mode", "body"):
+        if not isinstance(c.get(k), str) or not c[k].strip():
+            raise ValueError(f"缺少字段 {k}")
+    if c["mode"] not in ("A", "B", "C"):
+        raise ValueError("选题模式无效")
+    for k in ("concepts", "prerequisites"):
+        if not isinstance(c.get(k), list) or not all(isinstance(x, str) for x in c[k]):
+            raise ValueError(f"{k} 必须是字符串数组")
+    count = len(re.findall(r"[\u4e00-\u9fff]", c["body"]))
+    low, high = (2000, 2500) if kind == "llm" else (1500, 2000)
+    if not low <= count <= high:
+        raise ValueError(f"正文汉字数 {count}，要求 {low}–{high}")
+    sources = c.get("sources", [])
+    if not 2 <= len(sources) <= 5:
+        raise ValueError("需要 2–5 条来源")
+    urls = []
+    for s in sources:
+        if not isinstance(s, dict) or not all(isinstance(s.get(k), str) and s[k].strip()
+                for k in ("author", "title", "date", "url", "supports")):
+            raise ValueError("来源信息不完整")
+        u = urlparse(s["url"])
+        if u.scheme != "https" or not u.hostname or u.username or u.password:
+            raise ValueError("来源必须是无凭据的 HTTPS 链接")
+        urls.append(s["url"])
+    if len(set(urls)) != len(urls):
+        raise ValueError("来源重复")
+    if kind == "llm":
+        for k in ("questions", "answers"):
+            if not isinstance(c.get(k), list) or len(c[k]) != 3 or not all(isinstance(x, str) and x.strip() for x in c[k]):
+                raise ValueError(f"{k} 需要三个非空字符串")
+    return urls
+
+
+def check_links(urls):
+    for url in urls:
+        req = urllib.request.Request(url, headers={"User-Agent": "DailyKnowledge/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as response:
+                if response.status >= 400:
+                    raise ValueError(f"HTTP {response.status}")
+                response.read(1024)
+        except Exception as e:
+            raise ValueError(f"来源无法访问 {url}: {e}") from e
+
+
+def render(c, day, kind):
+    meta = {k: c[k] for k in ("title", "topic", "stage", "mode", "concepts", "prerequisites")}
+    meta["date"] = day
+    lines = ["---", json.dumps(meta, ensure_ascii=False), "---", "", "# " + c["title"], "", c["body"].strip(), "", "## 参考资料", ""]
+    for s in c["sources"]:
+        lines.append(f'- {s["author"]}，《{s["title"]}》，{s["date"]}。[{s["url"]}]({s["url"]})。支持论点：{s["supports"]}')
+    if kind == "llm":
+        lines += ["", "## 学习检验", ""]
+        lines += [f"{i}. {q}" for i, q in enumerate(c["questions"], 1)]
+        lines += ["", "<details><summary>参考答案（建议先独立作答）</summary>", ""]
+        lines += [f"{i}. {a}" for i, a in enumerate(c["answers"], 1)]
+        lines += ["", "</details>"]
+    return "\n".join(lines) + "\n"
+
+
+def metadata(path):
+    return json.loads(path.read_text(encoding="utf-8").splitlines()[1])
+
+
+def reconcile(base, article):
+    m = metadata(article)
+    marker = f'<!-- {article.name} -->'
+    lp = base / "learning-log.md"
+    existing = lp.read_text(encoding="utf-8") if lp.exists() else "# 学习日志\n\n"
+    if marker not in existing:
+        row = f'{marker}\n- {m["date"]} | {m["stage"]} | {m["mode"]} | {m["topic"]} | {", ".join(m["concepts"])} | 前置：{", ".join(m["prerequisites"])} | 已学习，待检验（待反馈）\n'
+        atomic(lp, existing.rstrip() + "\n\n" + row)
+    mp = base / "knowledge-map.md"
+    existing = mp.read_text(encoding="utf-8") if mp.exists() else "# 知识地图\n\n掌握状态由学习反馈确认。\n"
+    if marker not in existing:
+        entry = f'\n{marker}\n- {m["stage"]} / {m["topic"]}，已生成，待检验。概念 {", ".join(m["concepts"])}。前置 {", ".join(m["prerequisites"])}。\n'
+        atomic(mp, existing.rstrip() + "\n" + entry)
+
+
+def git_commit(paths):
+    rel = [str(p.relative_to(ROOT)) for p in paths]
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    # Never include unrelated staged changes. Do not commit existing user edits.
+    r = git("add", "--", *rel)
+    if r.returncode:
+        raise RuntimeError("Git 暂存失败：" + r.stderr[-500:])
+    r = git("commit", "--only", "-m", "归档每日学习文章 " + now().date().isoformat(), "--", *rel)
+    if r.returncode:
+        raise RuntimeError("Git 提交失败：" + r.stderr[-500:])
+
+
+def run(kind, day, no_commit=False):
+    base = BASES[kind]
+    base.mkdir(exist_ok=True)
+    RUNTIME.mkdir(exist_ok=True)
+    with (RUNTIME / "pipeline.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        matches = list((base / "每日文章").glob(day + "-*.md"))
+        if matches:
+            if len(matches) != 1:
+                raise RuntimeError("同一天存在多篇文章，请检查")
+            reconcile(base, matches[0])
+            log(f"{kind} {day} 已存在，已检查记录")
+            return
+        # Preserve any existing uncommitted changes to managed records.
+        managed = [base / "learning-log.md", base / "knowledge-map.md"]
+        rel = [str(p.relative_to(ROOT)) for p in managed]
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", *rel], cwd=ROOT, capture_output=True, text=True)
+        if dirty.returncode or dirty.stdout.strip():
+            raise RuntimeError("学习记录有未提交修改，请先保存到 Git 后重试")
+        context = history(base)
+        prompt = (SYSTEM / "prompts" / (kind + ".md")).read_text(encoding="utf-8")
+        feedback = ""
+        for attempt in range(CFG["max_attempts"]):
+            try:
+                log(f"{kind} {day} 研究与写作，第 {attempt + 1} 次")
+                c = call_agent(prompt + "\n\n日期 " + day + "\n历史资料仅供参考：\n" + context + "\n上次问题：" + feedback)
+                urls = check_candidate(c, kind)
+                check_links(urls)
+                review = call_agent((SYSTEM / "prompts/review.md").read_text(encoding="utf-8")
+                                    + "\n历史：\n" + context + "\n候选：\n" + json.dumps(c, ensure_ascii=False))
+                if review.get("approved") is not True or not set(urls).issubset(set(review.get("source_checks", []))):
+                    raise ValueError("审稿未通过：" + str(review.get("issues", [])))
+                break
+            except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
+                feedback = str(e)
+                log(f"{kind} 未通过：{feedback[:500]}")
+        else:
+            raise RuntimeError("达到重试上限，未归档：" + feedback[:500])
+        slug = re.sub(r"[^\w\u4e00-\u9fff-]+", "-", c["topic"], flags=re.UNICODE).strip("-")[:45] or "主题"
+        article = base / "每日文章" / f"{day}-{slug}.md"
+        if article.exists():
+            raise RuntimeError("文章已存在，拒绝覆盖")
+        atomic(article, render(c, day, kind))
+        reconcile(base, article)
+        log(f"{kind} 已保存 {article.relative_to(ROOT)}")
+        if not no_commit:
+            git_commit([article, *managed])
+            log(f"{kind} 已提交本地 Git")
+
+
+def audit(day):
+    report = [f"# {day} 运行检查", ""]
+    ok = True
+    for kind, base in BASES.items():
+        articles = list((base / "每日文章").glob(day + "-*.md"))
+        complete = len(articles) == 1
+        if complete:
+            marker = f"<!-- {articles[0].name} -->"
+            complete = all((base / name).exists() and marker in (base / name).read_text(encoding="utf-8")
+                           for name in ("learning-log.md", "knowledge-map.md"))
+        ok = ok and complete
+        report.append(f'- {kind}：{"归档完整" if complete else "缺失或不一致"}')
+    atomic(RUNTIME / "reports" / (day + ".md"), "\n".join(report) + "\n")
+    log("巡检 " + ("通过" if ok else "发现缺失，见 .runtime/reports"))
+    return ok
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("task", choices=["cognition", "llm", "audit"])
+    parser.add_argument("--date", default=now().date().isoformat())
+    parser.add_argument("--no-commit", action="store_true")
+    args = parser.parse_args()
+    dt.date.fromisoformat(args.date)
+    try:
+        if args.task == "audit":
+            return 0 if audit(args.date) else 1
+        run(args.task, args.date, args.no_commit)
+        return 0
+    except Exception as e:
+        log(f"失败 {args.task}: {type(e).__name__}: {e}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

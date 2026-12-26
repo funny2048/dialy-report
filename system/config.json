@@ -1,0 +1,7 @@
+{
+  "timezone": "Asia/Shanghai",
+  "model": "gemini-4-neon-high",
+  "agy": "/Users/mac/.local/bin/agy",
+  "timeout": "30m",
+  "max_attempts": 2
+}
