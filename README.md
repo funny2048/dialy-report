@@ -1,5 +1,7 @@
 # Mac mini 每日知识工作流
 
+[架构与实施指南](docs/架构与实施指南.md) 说明系统结构、执行流程、修改入口和后续实施路径。
+
 知识保存在本 Git 仓库的 Markdown 文件中。Antigravity CLI 负责研究、写作和独立审稿。WorkBuddy 可打开本文件夹进行人工复核或使用已有模型辅助研究。定时执行使用 macOS 的 launchd，无需 Codex、Obsidian 或额外模型 API。
 
 ## 当前安排
