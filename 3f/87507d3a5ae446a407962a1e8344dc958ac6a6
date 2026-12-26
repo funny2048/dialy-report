@@ -1,0 +1,14 @@
+arc.md
+  h_983174d87ef226 1-2355
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3f87507d3a5ae446a407962a1e8344dc958ac6a6",
+  "prompts": {},
+  "humans": {
+    "h_983174d87ef226": {
+      "author": "fangli <fangli@autohome.com.cn>"
+    }
+  }
+}
