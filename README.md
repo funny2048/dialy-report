@@ -13,7 +13,7 @@
 
 认知学习与 AI 技术学习各有每日文章、learning-log.md 和 knowledge-map.md。文章保留来源和支持论点。日志记录已生成、待检验的内容。你可以手动补充学习反馈，修改后先提交 Git，供下次选题读取。系统不会自行判定已掌握。
 
-system/config.json 设置模型和超时。当前选择本机 agy models 列出的 gemini-4-neon-high。账号额度、联网工具权限和服务可用性以 Antigravity 实际运行结果为准。system/prompts 中可修改写作和审稿要求。
+system/config.json 设置模型和超时。当前选择本机 agy models 列出的 gemini-4-neon-high。账号额度、联网工具权限和服务可用性以 Antigravity 实际运行结果为准。system/prompts 中可修改写作和审稿要求。system/sources.json 保存系统学习的资料组。程序实际下载网页摘录，写作与审稿仅使用这些资料。技术任务每六篇后安排综合复习；部分学习日从 OpenAI 官方新闻源选取近 30 天的技术内容，无法读取时回退到系统学习。资料组可以自行扩充。
 
 ## 操作
 
@@ -23,7 +23,7 @@ system/config.json 设置模型和超时。当前选择本机 agy models 列出�
     python3 system/run.py llm
     python3 system/run.py audit
 
-每天已有文章时不会覆盖。失败信息在 .runtime/run.log，定时任务输出在 .runtime 下。手动测试可用 --date YYYY-MM-DD 指定日期，默认会本地提交。使用 --no-commit 可跳过提交，此时再次运行新任务前须先将学习记录提交。
+每天已有文章时不会覆盖。中断后可重用 .runtime/candidates 中保存的候选稿，失败稿和意见在 .runtime/rejected。失败信息在 .runtime/run.log，定时任务输出在 .runtime 下。手动测试可用 --date YYYY-MM-DD 指定日期，默认会本地提交。使用 --no-commit 可跳过提交，此时再次运行新任务前须先将学习记录提交。
 
 安装或刷新定时任务
 
@@ -40,6 +40,6 @@ system/config.json 设置模型和超时。当前选择本机 agy models 列出�
 
 ## 质量与边界
 
-写作和审稿使用独立的 CLI 会话。脚本检查正文汉字数量、字段、来源链接可访问性和审稿结果，失败最多重试两次。来源可访问和模型审核无法证明事实完全正确，发布公众号前仍需人工核实关键事实。系统不会自动发布。
+写作和审稿使用独立的 CLI 会话。脚本检查正文汉字数量、字段、来源链接可访问性和审稿结果，失败最多重试两次。资料摘录与模型审核无法证明事实完全正确，发布公众号前仍需人工核实关键事实。系统不会自动发布。
 
 本地 Git 只提交自动生成的文章及对应学习记录，不会推送远程。若学习记录已有未提交修改，任务会停止以保护修改。已有 arc.md 不会被自动改写。更换机器时调整 config.json 中的 agy 路径并重新安装定时任务。
